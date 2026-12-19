@@ -32,7 +32,7 @@ class CustomersResource:
             "/customers",
             params={"page": page, "limit": limit, "search": search},
         )
-        items = [Customer.from_dict(item) for item in data.get("customers", [])]
+        items = [Customer.from_dict(item) for item in data.get("customers") or []]
         return ListResult(data=items, total=data.get("total", len(items)))
 
     def list_auto_paging(

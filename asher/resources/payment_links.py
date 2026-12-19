@@ -27,7 +27,7 @@ class PaymentLinksResource:
             "/payment-links",
             params={"page": page, "limit": limit},
         )
-        items = [PaymentLink.from_dict(item) for item in data.get("payment_links", [])]
+        items = [PaymentLink.from_dict(item) for item in data.get("payment_links") or []]
         return ListResult(data=items, total=data.get("total", len(items)))
 
     def list_auto_paging(self, *, limit: Optional[int] = None) -> Iterator[PaymentLink]:
