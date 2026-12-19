@@ -44,7 +44,7 @@ class TransactionsResource:
                 "date_to": date_to,
             },
         )
-        items = [Transaction.from_dict(item) for item in data.get("transactions", [])]
+        items = [Transaction.from_dict(item) for item in data.get("transactions") or []]
         return ListResult(data=items, total=data.get("total", len(items)))
 
     def list_auto_paging(

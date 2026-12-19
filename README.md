@@ -29,8 +29,7 @@ client = asher.Client(api_key="sk_test_...")
 # Create a payment link
 link = client.payment_links.create(
     title="Consulting invoice",
-    amount=250.0,
-    currency="USD",
+    amount=25000,  # in your account's currency, e.g. NGN
 )
 print(link.slug, link.id, link.is_active)
 

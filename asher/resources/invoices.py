@@ -32,7 +32,7 @@ class InvoicesResource:
             "/invoices",
             params={"page": page, "limit": limit, "status": status},
         )
-        items = [Invoice.from_dict(item) for item in data.get("invoices", [])]
+        items = [Invoice.from_dict(item) for item in data.get("invoices") or []]
         return ListResult(data=items, total=data.get("total", len(items)))
 
     def list_auto_paging(
