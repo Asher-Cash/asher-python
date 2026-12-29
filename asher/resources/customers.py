@@ -13,7 +13,7 @@ _DEFAULT_PAGE_SIZE = 20
 
 class CustomersResource:
     """Requires the ``customers:read`` scope for reads and
-    ``customers:write`` for creates."""
+    ``customers:write`` for creates/updates."""
 
     def __init__(self, client: "Client") -> None:
         self._client = client
@@ -75,4 +75,27 @@ class CustomersResource:
         data = self._client.request_json(
             "POST", "/customers", json_body=body, idempotency_key=idempotency_key
         )
+        return Customer.from_dict(data["customer"])
+
+    def update(
+        self,
+        id: int,
+        *,
+        email: str,
+        name: Optional[str] = None,
+        phone: Optional[str] = None,
+        notes: Optional[str] = None,
+    ) -> Customer:
+        """``PUT /v1/customers/{id}`` — update a customer.
+
+        This replaces the whole record: anything you leave out is cleared, so
+        pass the current value of every field you want to keep.
+        """
+        body: Dict[str, Any] = {
+            "email": email,
+            "name": name,
+            "phone": phone,
+            "notes": notes,
+        }
+        data = self._client.request_json("PUT", f"/customers/{id}", json_body=body)
         return Customer.from_dict(data["customer"])

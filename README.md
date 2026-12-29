@@ -68,6 +68,7 @@ current page).
 | `client.payment_links` | `list(page=, limit=)` | `GET /v1/payment-links` | `payment_links:read` | one page |
 | | `list_auto_paging(limit=)` | `GET /v1/payment-links` (repeated) | `payment_links:read` | generator, all pages |
 | | `create(title=, amount=, ...)` | `POST /v1/payment-links` | `payment_links:write` | idempotent |
+| | `update(id, title=, expires_at=, min_amount=, max_amount=, description=, redirect_url=, product_id=)` | `PUT /v1/payment-links/{id}` | `payment_links:write` | replaces the editable fields |
 | | `deactivate(id)` | `PUT /v1/payment-links/{id}/deactivate` | `payment_links:write` | returns `None` |
 | `client.invoices` | `list(page=, limit=, status=)` | `GET /v1/invoices` | `invoices:read` | one page |
 | | `list_auto_paging(limit=, status=)` | `GET /v1/invoices` (repeated) | `invoices:read` | generator, all pages |
@@ -80,6 +81,7 @@ current page).
 | `client.customers` | `list(page=, limit=, search=)` | `GET /v1/customers` | `customers:read` | one page |
 | | `list_auto_paging(limit=, search=)` | `GET /v1/customers` (repeated) | `customers:read` | generator, all pages |
 | | `create(email=, name=, phone=, notes=)` | `POST /v1/customers` | `customers:write` | idempotent |
+| | `update(id, email=, name=, phone=, notes=)` | `PUT /v1/customers/{id}` | `customers:write` | replaces the whole record |
 
 ### Auto-pagination
 
@@ -123,9 +125,9 @@ link = client.payment_links.create(
 )
 ```
 
-`PUT` endpoints (`invoices.update`, `payment_links.deactivate`) are not
-idempotency-keyed — the API doesn't treat them as idempotent-by-key endpoints
-(they're naturally idempotent by virtue of being full-state updates / a one-way
+`PUT` endpoints (`invoices.update`, `payment_links.update`, `payment_links.deactivate`,
+`customers.update`) are not idempotency-keyed — the API doesn't treat them as
+idempotent-by-key endpoints (they're naturally idempotent by virtue of being full-state updates / a one-way
 status flip).
 
 ## Retries
@@ -277,5 +279,5 @@ black asher/ tests/
   adds it to every request.
 - Idempotency keys are only auto-generated for `POST` endpoints, matching the
   spec's own wording ("Any mutating (POST) request..."); `PUT` endpoints
-  (`invoices.update`, `payment_links.deactivate`) are not in the spec's
-  idempotency-key contract and are left unkeyed.
+  (`invoices.update`, `payment_links.update`, `payment_links.deactivate`,
+  `customers.update`) are not in the spec's idempotency-key contract and are left unkeyed.

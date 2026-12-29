@@ -13,7 +13,7 @@ _DEFAULT_PAGE_SIZE = 20
 
 class PaymentLinksResource:
     """Requires the ``payment_links:read`` scope for reads and
-    ``payment_links:write`` for creates/deactivates."""
+    ``payment_links:write`` for creates/updates/deactivates."""
 
     def __init__(self, client: "Client") -> None:
         self._client = client
@@ -92,6 +92,39 @@ class PaymentLinksResource:
             json_body=body,
             idempotency_key=idempotency_key,
         )
+        return PaymentLink.from_dict(data["payment_link"])
+
+    def update(
+        self,
+        id: int,
+        *,
+        title: str,
+        expires_at: Optional[str] = None,
+        min_amount: Optional[float] = None,
+        max_amount: Optional[float] = None,
+        description: Optional[str] = None,
+        redirect_url: Optional[str] = None,
+        product_id: Optional[int] = None,
+    ) -> PaymentLink:
+        """``PUT /v1/payment-links/{id}`` — update a payment link.
+
+        This replaces the editable fields: anything you leave out is cleared,
+        so pass the current value of every field you want to keep. The one
+        exception is ``product_id``: leave it out to keep the current product,
+        or pass ``0`` to go back to your default product.
+
+        The amount, asset and currency can't be changed.
+        """
+        body: Dict[str, Any] = {
+            "title": title,
+            "expires_at": expires_at,
+            "min_amount": min_amount,
+            "max_amount": max_amount,
+            "description": description,
+            "redirect_url": redirect_url,
+            "product_id": product_id,
+        }
+        data = self._client.request_json("PUT", f"/payment-links/{id}", json_body=body)
         return PaymentLink.from_dict(data["payment_link"])
 
     def deactivate(self, id: int) -> None:
