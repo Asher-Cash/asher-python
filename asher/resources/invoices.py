@@ -61,12 +61,18 @@ class InvoicesResource:
         due_date: Optional[str] = None,
         asset_id: Optional[str] = None,
         customer_email: Optional[str] = None,
+        currency: Optional[str] = None,
+        product_id: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> Invoice:
         """``POST /v1/invoices`` — create an invoice.
 
         Idempotent: auto-generates a UUID v4 ``Idempotency-Key`` unless
         ``idempotency_key`` is supplied.
+
+        ``currency`` is optional: amounts are always in your account's currency
+        (e.g. NGN), and if sent it must match. Omit ``product_id`` to use your
+        default product.
         """
         body: Dict[str, Any] = {
             "notes": notes,
@@ -75,6 +81,8 @@ class InvoicesResource:
             "asset_id": asset_id,
             "customer_name": customer_name,
             "customer_email": customer_email,
+            "currency": currency,
+            "product_id": product_id,
         }
         data = self._client.request_json(
             "POST", "/invoices", json_body=body, idempotency_key=idempotency_key
@@ -91,12 +99,17 @@ class InvoicesResource:
         due_date: Optional[str] = None,
         asset_id: Optional[str] = None,
         customer_email: Optional[str] = None,
+        currency: Optional[str] = None,
+        product_id: Optional[int] = None,
     ) -> Invoice:
         """``PUT /v1/invoices/{id}`` — update an invoice. Only invoices in
         ``DRAFT`` status can be edited; the server returns a 400
         (:class:`~asher.errors.InvalidRequestError`) otherwise. Not
         idempotency-keyed (PUT, not POST — matches the API's own idempotency
-        contract)."""
+        contract).
+
+        Omit ``product_id`` to keep the current product; ``0`` goes back to
+        your default product."""
         body: Dict[str, Any] = {
             "notes": notes,
             "amount": amount,
@@ -104,6 +117,8 @@ class InvoicesResource:
             "asset_id": asset_id,
             "customer_name": customer_name,
             "customer_email": customer_email,
+            "currency": currency,
+            "product_id": product_id,
         }
         data = self._client.request_json("PUT", f"/invoices/{id}", json_body=body)
         return Invoice.from_dict(data["invoice"])

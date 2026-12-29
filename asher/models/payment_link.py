@@ -35,6 +35,9 @@ class PaymentLink:
     """``"dashboard"`` or ``"api"``."""
     total_collected: float
     created_at: str
+    product_id: Optional[int] = None
+    """The product shown at checkout. ``None`` means your account's default product."""
+    product_name: Optional[str] = None
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "PaymentLink":
@@ -59,4 +62,6 @@ class PaymentLink:
             source=data["source"],
             total_collected=data["total_collected"],
             created_at=data["created_at"],
+            product_id=data.get("product_id"),
+            product_name=data.get("product_name"),
         )
