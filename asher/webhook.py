@@ -16,7 +16,7 @@ import hmac
 import json
 import time
 from dataclasses import dataclass, field
-from typing import Any, Dict, Tuple, Union
+from typing import Any, Dict, Optional, Tuple, Union
 
 from .errors import SignatureVerificationError
 
@@ -36,6 +36,8 @@ class Event:
     type: str
     created: int
     data: Dict[str, Any] = field(default_factory=dict)
+    livemode: Optional[bool] = None
+    """``True`` for real payments, ``False`` for test mode."""
 
     @classmethod
     def from_dict(cls, payload: Dict[str, Any]) -> "Event":
@@ -44,6 +46,7 @@ class Event:
             type=payload["type"],
             created=payload["created"],
             data=payload.get("data") or {},
+            livemode=payload.get("livemode"),
         )
 
 

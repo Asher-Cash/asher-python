@@ -21,7 +21,7 @@ from .errors import (
     RateLimitError,
     SignatureVerificationError,
 )
-from .models import Customer, Invoice, ListResult, PaymentLink, Transaction
+from .models import Customer, FeeBreakdown, Invoice, ListResult, PaymentLink, Transaction
 from .webhook import Event, Webhook
 
 __all__ = [
@@ -42,5 +42,6 @@ __all__ = [
     "Invoice",
     "Transaction",
     "Customer",
+    "FeeBreakdown",
     "ListResult",
 ]

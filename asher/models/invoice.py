@@ -28,6 +28,9 @@ class Invoice:
     customer_email: Optional[str]
     business_name: str
     created_at: str
+    product_id: Optional[int] = None
+    """The product shown at checkout. ``None`` means your account's default product."""
+    product_name: Optional[str] = None
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "Invoice":
@@ -47,4 +50,6 @@ class Invoice:
             customer_email=data.get("customer_email"),
             business_name=data["business_name"],
             created_at=data["created_at"],
+            product_id=data.get("product_id"),
+            product_name=data.get("product_name"),
         )

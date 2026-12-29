@@ -12,7 +12,7 @@ signature-verification helper.
 ## Installation
 
 ```bash
-pip install asher
+pip install git+https://github.com/Asher-Cash/asher-python.git
 ```
 
 ```python
@@ -51,7 +51,7 @@ environment flag.
 ```python
 client = asher.Client(
     api_key="sk_test_...",       # required
-    base_url=None,               # defaults to https://api.asher.cash/v1
+    base_url=None,               # defaults to https://api.asher.cash
     max_retries=None,            # defaults to 2 (3 attempts total)
     timeout=None,                # defaults to 30.0 seconds, per request
 )
@@ -273,9 +273,8 @@ black asher/ tests/
 
 - The spec doesn't pin a default request timeout; this SDK defaults to 30
   seconds per request (configurable via `timeout=`).
-- `base_url` defaults to `https://api.asher.cash/v1` (the spec's base URL plus
-  the `/v1` mount point all routes live under), so resource paths in the SDK are
-  relative to that (e.g. `/payment-links`).
+- `base_url` defaults to `https://api.asher.cash`. Leave `/v1` out: the SDK
+  adds it to every request.
 - Idempotency keys are only auto-generated for `POST` endpoints, matching the
   spec's own wording ("Any mutating (POST) request..."); `PUT` endpoints
   (`invoices.update`, `payment_links.deactivate`) are not in the spec's

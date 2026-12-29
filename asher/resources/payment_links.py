@@ -60,12 +60,16 @@ class PaymentLinksResource:
         is_fixed_amount: Optional[bool] = None,
         is_single_use: Optional[bool] = None,
         is_recurring: Optional[bool] = None,
+        product_id: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> PaymentLink:
         """``POST /v1/payment-links`` — create a payment link.
 
         Idempotent: auto-generates a UUID v4 ``Idempotency-Key`` unless
         ``idempotency_key`` is supplied.
+
+        ``product_id`` is which of your products to show at checkout. Omit it
+        to use your default product.
         """
         body: Dict[str, Any] = {
             "title": title,
@@ -80,6 +84,7 @@ class PaymentLinksResource:
             "is_fixed_amount": is_fixed_amount,
             "is_single_use": is_single_use,
             "is_recurring": is_recurring,
+            "product_id": product_id,
         }
         data = self._client.request_json(
             "POST",
